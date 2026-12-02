@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
-Cosmic censorship in Lean. The library states the weak cosmic censorship conjecture and the strong cosmic censorship conjecture as Lean statements. It proves the Kerr family horizon algebra the conjectures rest on, at the level of recorded numbers: the discriminant bound, the spin and charge bounds, the horizon radii identities, the extremal and Schwarzschild cases, the area bound, the surface gravity sign, and the no-horizon consequence of a failed bound. Penrose proposed both forms in 1969. Lean checks every theorem.
+Cosmic censorship in Lean. The library states recorded schema forms of the weak cosmic censorship conjecture and the strong cosmic censorship conjecture in Lean, over the recorded class. Each statement is a recorded schema form of the conjecture over the recorded class, with `Admissible`, `Visible`, and `Inextendible` named as parameters. The field-level content of the conjectures, namely initial data, the maximal Cauchy development, and genericity, is named as the GAP step. It proves the Kerr family horizon algebra, at the level of recorded numbers: the discriminant bound, the spin and charge bounds, the horizon radii identities, the extremal and Schwarzschild cases, the area bound, the surface gravity sign, and the discriminant consequence of a failed bound. Penrose proposed the weak form in 1969. The strong form is Penrose's later formulation (1979). Lean checks every theorem.
 
 ## Part of Physics in Lean
 
@@ -41,19 +41,19 @@ Seventeen named theorems, all inside the axiom allowlist. Each one depends on ex
 - `rMinus_le_rPlus` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the inner radius is at most the outer radius.
 - `mass_le_rPlus` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the mass is at most the outer radius.
 - `rPlus_le_two_mass` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the outer radius is at most 2 * M, under the bound.
-- `extremal_rPlus` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the extremal case, the two radii meet at r+ = M.
+- `extremal_rPlus` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the extremal case, r+ = M. Together with `rPlus_add_rMinus`, this gives r- = M as well, so the two radii meet at M.
 - `schwarzschild_rPlus` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the Schwarzschild case, the outer radius is 2 * M.
 - `rPlus_sq_add` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the radius identity, r+^2 + a^2 + Q^2 = 2 * M * r+.
 - `horizonArea_nonneg` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the horizon area is nonnegative.
 - `horizonArea_le` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the area bound, the horizon area is at most the Schwarzschild area 16 * pi * M^2, under the bound.
 - `surfaceGravity_nonneg` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): the surface gravity is nonnegative, under the bound, for positive mass.
-- `no_horizon_of_bound_fails` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): past the Kerr bound, the discriminant is negative and no horizon radius exists. This is the recorded data of a naked singularity.
+- `no_horizon_of_bound_fails` in [lean/CosmicCensorship.lean](lean/CosmicCensorship.lean): past the Kerr bound, the discriminant is negative. The file does not prove a horizon statement, and `rPlus` stays a defined recorded number in this case. Interpretation: this case is read as the recorded data of a naked singularity.
 
 Three statements sit in the same file, stated and not proved:
 
-- `WeakCensorshipStatement`: the weak cosmic censorship conjecture, Penrose 1969. No admissible development has a visible singularity.
-- `StrongCensorshipStatement`: the strong cosmic censorship conjecture, Penrose 1969, modern form by Christodoulou. Each admissible maximal Cauchy development is inextendible.
-- `CosmicCensorshipStatement`: the combined statement, the weak form and the strong form together.
+- `WeakCensorshipStatement`: a recorded schema form of the weak cosmic censorship conjecture over the recorded class, Penrose 1969. `Admissible` and `Visible` are parameters. The schema says no record that satisfies `Admissible` satisfies `Visible`. The record holds only mass, spin, and charge. The field-level content, namely initial data, the maximal Cauchy development, and genericity, is the GAP step.
+- `StrongCensorshipStatement`: a recorded schema form of the strong cosmic censorship conjecture over the recorded class, Penrose's later formulation (1979). Modern forms are later work. `Admissible` and `Inextendible` are parameters. The schema says each record that satisfies `Admissible` satisfies `Inextendible`. The record holds only mass, spin, and charge, so the schema does not encode a maximal Cauchy development or genericity. That field-level content is the GAP step.
+- `CosmicCensorshipStatement`: the combined recorded schema form, the weak schema form and the strong schema form together, with `Admissible`, `Visible`, and `Inextendible` as parameters.
 
 Lean exits 0, no sorry, no admit.
 
@@ -64,8 +64,8 @@ Lean exits 0, no sorry, no admit.
 - The extremal case and the Schwarzschild case.
 - The horizon area and its bound by the Schwarzschild area.
 - The surface gravity sign.
-- The no-horizon algebra past the bound, the recorded shadow of a naked singularity.
-- Lean statements of the weak form, the strong form, and the combined conjecture.
+- The discriminant algebra past the bound. Interpretation: that case is the recorded shadow of a naked singularity.
+- Recorded schema forms, in Lean, of the weak form, the strong form, and the combined conjecture, over the recorded class.
 
 ## What this project does not claim
 
@@ -97,7 +97,7 @@ Every file must pass with exit 0. Every file must have no sorry. Every file may 
 
 ## Prior work
 
-Physlib holds no cosmic censorship file, no naked singularity file, and no Cauchy development file. Its one event horizon file is the FLRW cosmological horizon in Cosmology/FLRW/Distances.lean. Mathlib holds none of these either. Its 3 Penrose hits are the Penrose string diagram widget for category theory. This project is the first Lean statement of the censorship conjectures in either library. The audit is in the expansion run workspace, file evidence/audit-u6.txt.
+Physlib holds no cosmic censorship file, no naked singularity file, and no Cauchy development file. Its one event horizon file is the FLRW cosmological horizon in Cosmology/FLRW/Distances.lean. Mathlib holds none of these either. Its 3 Penrose hits are the Penrose string diagram widget for category theory. This project is the first Lean statement of the recorded schema forms of the censorship conjectures in either library. The audit is in the expansion run workspace, file evidence/audit-u6.txt.
 
 ## Citing the project
 

@@ -7,31 +7,36 @@ import Mathlib.Tactic.Positivity
 /-!
 # lean-cosmic-censorship, Tier 1 pilot
 
-This library states the cosmic censorship conjectures in Lean
-and proves the first Kerr family algebra they rest on.
+This library states recorded schema forms of the cosmic
+censorship conjectures in Lean, over the recorded class, and
+proves the first Kerr family algebra in the same file.
 
-Penrose proposed cosmic censorship in 1969. The weak form says
+Penrose proposed the weak form in 1969. The weak form says
 that singularities which form from generic, asymptotically
 flat initial data are hidden inside black hole event horizons.
-No observer far away can see one. The strong form says that
-the maximal Cauchy development of generic data is
-inextendible, so general relativity stays deterministic. Both
-forms are open in mathematics, in their general forms. Special
-cases and counterexamples in other settings shape the modern
-statements. Christodoulou gave a modern form of the strong
-conjecture. Dafermos and Luk proved a C^0 stability result for
-the Kerr Cauchy horizon in 2017, one step on the strong side.
+No observer far away can see one. The strong form is
+Penrose's later formulation (1979). It says that the maximal
+Cauchy development of generic data is inextendible, so
+general relativity stays deterministic. Both forms are open
+in mathematics, in their general forms. Modern forms are
+later work. Dafermos and Luk proved a C^0 stability result
+for the Kerr Cauchy horizon in 2017. That result is C^0
+extendibility past the Cauchy horizon. It bears against the
+C^0 form of strong censorship.
 
-The algebra under the conjectures is the Kerr family. A Kerr
-black hole of mass M, spin a, and charge Q has a horizon only
-when a^2 + Q^2 <= M^2. Past that bound the discriminant is
-negative, no horizon radius exists, and the ring singularity
-would be naked. Censorship, in this recorded class, is the
-claim that dynamics never produces that case from admissible
-data.
+The recorded algebra in this file is the Kerr family algebra:
+the Kerr bound, the discriminant, and the horizon radii for a
+record of mass M, spin a, and charge Q. That algebra sits in
+the same file as background for the recorded class. The
+censorship statements in this file are the schema forms
+described below. They do not mention the Kerr bound or the
+discriminant. Past the bound the discriminant is negative.
+In interpretation, that case is read as a naked singularity
+case.
 
-The OpenRSI problems this library states: the cosmic
-censorship Commons class, weak form and strong form. The U4
+The OpenRSI problems this library records in schema form: the
+cosmic censorship Commons class, weak form and strong form.
+The U4
 library lean-penrose-inequality states the Penrose inequality,
 which Penrose proposed in 1973 as a test of censorship. The U2
 library lean-einstein-vlasov and the U3 library
@@ -46,9 +51,10 @@ This file proves the horizon algebra of the Kerr family at the
 level of recorded numbers: the discriminant bound, the spin
 and charge bounds, the horizon radii identities, the extremal
 and Schwarzschild cases, the area bound, the surface gravity
-sign, and the no-horizon consequence of a failed bound. It
-states the weak form, the strong form, and the combined
-statement. It does not prove them. GAP.md names each gap.
+sign, and the discriminant consequence of a failed bound. It
+states recorded schema forms of the weak form, the strong
+form, and the combined statement. It does not prove them.
+GAP.md names each gap.
 
 ## How the recorded data works
 
@@ -76,14 +82,16 @@ structure CensorshipData where
   mass_nonneg : 0 ≤ mass
 
 /-- The discriminant of the Kerr family: M^2 - a^2 - Q^2. The
-horizon radii are real exactly when this number is
-nonnegative. -/
+recorded horizon radii formulas use the square root of this
+number. -/
 def discriminant (d : CensorshipData) : ℝ :=
   d.mass ^ 2 - d.spin ^ 2 - d.charge ^ 2
 
-/-- The Kerr bound: a^2 + Q^2 <= M^2. A horizon exists in the
-family exactly when the bound holds. Data past the bound is
-the recorded shadow of a naked singularity. -/
+/-- The Kerr bound: a^2 + Q^2 <= M^2. Data past the bound has
+a negative discriminant. In interpretation, data past the
+bound is read as the recorded shadow of a naked singularity.
+This file defines no horizon-existence predicate and proves
+no claim about horizon existence. That step is a GAP line. -/
 def KerrBound (d : CensorshipData) : Prop :=
   d.spin ^ 2 + d.charge ^ 2 ≤ d.mass ^ 2
 
@@ -106,34 +114,43 @@ noncomputable def horizonArea (d : CensorshipData) : ℝ :=
 noncomputable def surfaceGravity (d : CensorshipData) : ℝ :=
   (rPlus d - rMinus d) / (2 * (rPlus d ^ 2 + d.spin ^ 2))
 
-/-- The weak cosmic censorship conjecture, as a statement.
-`Admissible d` records that the data is generic,
-asymptotically flat initial data and its maximal development.
-`Visible d` records that a singularity of the development is
-visible from far away, a naked singularity. The statement says
-no admissible development has a visible singularity. This
-file does not prove this statement. The general case is open.
+/-- A recorded schema form of the weak cosmic censorship
+conjecture, over the recorded class. `Admissible` and
+`Visible` are parameters of the schema, predicates on the
+record `CensorshipData`. That record holds only mass, spin,
+and charge. The schema says no record that satisfies the
+`Admissible` parameter satisfies the `Visible` parameter.
+The field-level content of the conjecture, namely initial
+data, the maximal Cauchy development, and genericity, is
+not in the record. That content is the GAP step. This file
+does not prove this statement. The general case is open.
 Source: Penrose, Gravitational collapse: the role of general
 relativity, Rivista del Nuovo Cimento 1 (1969). -/
 def WeakCensorshipStatement
     (Admissible Visible : CensorshipData → Prop) : Prop :=
   ∀ d : CensorshipData, Admissible d → ¬ Visible d
 
-/-- The strong cosmic censorship conjecture, as a statement.
-`Admissible d` records generic initial data and its maximal
-Cauchy development. `Inextendible d` records that the
-development has no extension, so determinism holds. The
-statement says each admissible development is inextendible.
-This file does not prove this statement. The general case is
-open. Source: Penrose (1969); Christodoulou, The problem of a
-self-gravitating scalar field, Comm. Math. Phys. 105 (1986),
-for a modern form. -/
+/-- A recorded schema form of the strong cosmic censorship
+conjecture, over the recorded class. `Admissible` and
+`Inextendible` are parameters of the schema, predicates on
+the record `CensorshipData`. That record holds only mass,
+spin, and charge. The schema says each record that satisfies
+the `Admissible` parameter satisfies the `Inextendible`
+parameter. The field-level content of the conjecture,
+namely initial data, the maximal Cauchy development, and
+genericity, is not in the record. That content is the GAP
+step. This file does not prove this statement. The general
+case is open. Source: the weak form is Penrose (1969); the
+strong form is Penrose's later formulation (1979). Modern
+forms are later work. -/
 def StrongCensorshipStatement
     (Admissible Inextendible : CensorshipData → Prop) : Prop :=
   ∀ d : CensorshipData, Admissible d → Inextendible d
 
-/-- The cosmic censorship conjecture, combined form: the weak
-statement and the strong statement together. -/
+/-- The recorded schema form of the cosmic censorship
+conjecture, combined form, over the recorded class: the weak
+schema form and the strong schema form together, with
+`Admissible`, `Visible`, and `Inextendible` as parameters. -/
 def CosmicCensorshipStatement
     (Admissible Visible Inextendible :
       CensorshipData → Prop) : Prop :=
@@ -228,8 +245,9 @@ theorem rPlus_le_two_mass (d : CensorshipData)
   unfold rPlus
   linarith
 
-/-- The extremal case: at the bound, a^2 + Q^2 = M^2, the two
-radii meet at r+ = M. -/
+/-- The extremal case: at the bound, a^2 + Q^2 = M^2, the
+outer radius is r+ = M. Together with `rPlus_add_rMinus`,
+this also gives r- = M. -/
 theorem extremal_rPlus (d : CensorshipData)
     (h : d.spin ^ 2 + d.charge ^ 2 = d.mass ^ 2) :
     rPlus d = d.mass := by
@@ -315,10 +333,11 @@ theorem surfaceGravity_nonneg (d : CensorshipData)
   exact div_nonneg (by rw [hnum]; positivity) (le_of_lt hden)
 
 /-- The censorship algebra: past the Kerr bound, the
-discriminant is negative. No horizon radius exists in the
-family. The recorded data of a naked singularity is exactly
-this case, and the weak conjecture says admissible dynamics
-never reaches it. -/
+discriminant is negative. This theorem proves only that the
+discriminant is negative. It proves no horizon statement,
+and `rPlus` stays a defined recorded number in this case.
+In interpretation, this case is read as the recorded data
+of a naked singularity. -/
 theorem no_horizon_of_bound_fails (d : CensorshipData)
     (h : d.mass ^ 2 < d.spin ^ 2 + d.charge ^ 2) :
     discriminant d < 0 := by
